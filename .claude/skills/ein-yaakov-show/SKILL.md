@@ -198,6 +198,8 @@ SCRATCH=$SCRATCH $SCRATCH/venv/bin/python pipeline/clips/makeclip.py pipeline/cl
 - **Audio.** By default clips are voice only: highpass, denoise (afftdn nr=30) and a gentle gate. For YouTube Shorts Greg asked (Nov 30) for intro music and less background talking:
   - `"music": "assets/clips/music/BPM65_Em_Lush_Full_Mix.wav"` plays the Splice loop alone for 3 s under the thumbnail, ducks to -22 dB under the first sentences, fades out, and returns softly under the end card. The WAV is not in git (Splice license: no redistributing raw samples). If it's missing, re-download asset `6f12658d-455b-43e9-9e1f-8c8b4566e6d1` with the Splice tool; a repeat download costs no credit. Ask Greg before spending a credit on a new sound.
   - `"voice": "strong"` adds RNNoise (`assets/clips/rnnoise/sh.rnnn`, also not in git; fetch from raw.githubusercontent.com/GregorR/rnnoise-models/master/somnolent-hogwash-2018-09-01/sh.rnnn) and a tighter gate. It made the gaps between phrases about 12 dB quieter on Kesuvos 9.
+  - Library masechtos (season null) get the oxblood "library" look automatically; Kesuvos stays blue. Published audio for older shiurim can be pulled from audio.einyaakovshiur.com/<masechta>/<Masechta-NN>.mp3 (allowed in the environment since Nov 30).
+  - For a tight edit, prefer `keep` ([[from, to], ...] shiur seconds; every word that starts inside a span is kept, snapped to whole words) over `skip`.
   - For a tight edit, cut the Aramaic where the Rav repeats it in English, the "amar lei" lead-ins and long pauses with `skip`. Read the words file (`WORKDIR/<slug>-clipN.words.json`, times relative to `at`) to place each cut in a gap between words.
 - **Send the original MP4s.** A copy saved back from WhatsApp is recompressed and looks soft on YouTube.
 

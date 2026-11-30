@@ -213,20 +213,35 @@ def build(cfg, c, W, only=None):
         ff('-ss', str(c['at']), '-t', str(c.get('window', 75)), '-i', cfg['source'], '-c', 'copy', win)
     ws = words(win, win.replace('.mp3', '.words.json'), cfg.get('vocab', ''))
     low = lambda i: ws[i]['w'].strip().lower()
-    i0 = next(i for i in range(len(ws)) if low(i) == c['start_word'].lower()) if c.get('start_word') else 0
-    if c.get('end_after'):
-        il = next(i for i in range(len(ws)) if low(i).startswith(c['end_after'].lower()) and i > len(ws) // 2)
-        i1 = next(i for i in range(il, len(ws)) if low(i).startswith(c['end_word'].lower()))
+    if c.get('keep'):
+        # `keep`: [[from, to], ...] in shiur seconds. Each span keeps every word that starts inside it, snapped out to
+        # whole words (0.1 s before the first, 0.15 s after the last), so a cut never clips a word.
+        keep = []
+        for a, b in c['keep']:
+            idx = [i for i, w in enumerate(ws) if a - c['at'] - 0.05 <= w['s'] < b - c['at']]
+            if idx: keep.append((max(0, ws[idx[0]]['s'] - 0.1), ws[idx[-1]]['e'] + 0.15, idx[0], idx[-1]))
+        i0, i1 = keep[0][2], keep[-1][3]
+        keep = [(a, b) for a, b, _, _ in keep]
+        for k in range(1, len(keep)):  # spans that touch after snapping are merged
+            if keep[k][0] < keep[k - 1][1]: keep[k] = (keep[k - 1][1], keep[k][1])
+        keep[-1] = (keep[-1][0], keep[-1][1] + 0.5)  # let the last word ring out
     else:
-        i1 = max(i for i in range(len(ws)) if low(i).startswith(c['end_word'].lower()))
-    start = max(0, ws[i0]['s'] - 0.3); end = ws[i1]['e'] + 0.7
-    # keep [start, end] minus any `skip` spans (shiur seconds), so a story can drop a side comment
-    keep, t = [], start
-    for a, b in sorted(c.get('skip', [])):
-        a, b = a - c['at'], b - c['at']
-        if a > t: keep.append((t, a))
-        t = max(t, b)
-    keep.append((t, end))
+        keep = None
+    if keep is None:
+      i0 = next(i for i in range(len(ws)) if low(i) == c['start_word'].lower()) if c.get('start_word') else 0
+      if c.get('end_after'):
+          il = next(i for i in range(len(ws)) if low(i).startswith(c['end_after'].lower()) and i > len(ws) // 2)
+          i1 = next(i for i in range(il, len(ws)) if low(i).startswith(c['end_word'].lower()))
+      else:
+          i1 = max(i for i in range(len(ws)) if low(i).startswith(c['end_word'].lower()))
+      start = max(0, ws[i0]['s'] - 0.3); end = ws[i1]['e'] + 0.7
+      # keep [start, end] minus any `skip` spans (shiur seconds), so a story can drop a side comment
+      keep, t = [], start
+      for a, b in sorted(c.get('skip', [])):
+          a, b = a - c['at'], b - c['at']
+          if a > t: keep.append((t, a))
+          t = max(t, b)
+      keep.append((t, end))
     def remap(x):
         off = 0
         for a, b in keep:
