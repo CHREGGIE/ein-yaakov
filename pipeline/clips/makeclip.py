@@ -88,6 +88,51 @@ html,body{margin:0} .c{width:1080px;height:1920px;position:relative;overflow:hid
  .cta .l3{margin-top:12px;font-weight:600;font-size:24px;letter-spacing:.12em;opacity:.75;text-transform:uppercase}
  .rule{position:absolute;top:1170px;left:50%;width:90px;margin-left:-45px;height:3px;background:rgba(255,255,255,.35);border-radius:2px}
 </style></head><body>'''
+# Two looks. "season" (blue) is the current masechta, recorded this year. "library" (oxblood and antique gold, the Rav in
+# warm monochrome, the masechta's name in Hebrew behind him) is for shiurim from the library: any masechta whose
+# `season` is null in content/masechtos.json. A config can force one with "theme".
+THEMES = {
+    'season': dict(bg='linear-gradient(180deg,#0f2680 0%,#0e2479 45%,#081a63 100%)',
+                   glow='radial-gradient(120% 70% at 50% 28%,#2d55ef 0%,#0f2680 55%,#081a63 100%)',
+                   accent='#ffd76a', accent_ink='#081a63', soft='#bcd0ff', soft2='#c9d5ff', edge='0x091C66',
+                   cap_hi='&H6AD7FF&', cap_ol='&H80631A08&', css='', watermark=False, kicker='A story from the Gemara'),
+    'library': dict(bg='linear-gradient(180deg,#4a121b 0%,#3a0d15 50%,#24070c 100%)',
+                    glow='radial-gradient(120% 70% at 50% 28%,#7a2230 0%,#45101a 55%,#24070c 100%)',
+                    accent='#e2b764', accent_ink='#2a0a10', soft='#e6cfa6', soft2='#ecdcbc', edge='0x2B080E',
+                    cap_hi='&H64B7E2&', cap_ol='&H800E0828&', watermark=True, kicker='From the library',
+                    css=(' .p{filter:grayscale(1) contrast(1.18) brightness(1.12);mix-blend-mode:luminosity;'
+                         '-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 16%,#000 84%,transparent 100%),'
+                         'linear-gradient(180deg,transparent 0,#000 14%,#000 60%,transparent 97%)!important}'
+                         ' .frame{position:absolute;inset:34px;border:2px solid rgba(226,183,100,.38);border-radius:6px;pointer-events:none}'
+                         ' .frame:after{content:"";position:absolute;inset:10px;border:1px solid rgba(226,183,100,.22);border-radius:3px}'
+                         ' .wm{position:absolute;left:0;right:0;text-align:center;font:700 300px/1 "Frank Ruhl Libre",serif;direction:rtl;'
+                         'color:rgba(226,183,100,.10);white-space:nowrap}'
+                         ' .rule{display:none} .tag{display:inline-block;margin-top:18px;font-weight:700;font-size:22px;letter-spacing:.2em;text-transform:uppercase;color:#e2b764}')),
+}
+T = THEMES['season']
+
+def theme_for(cfg):
+    name = cfg.get('theme')
+    if not name:
+        ms = json.load(open(os.path.join(REPO, 'content/masechtos.json')))
+        m = next((m for m in ms if m['name'] == cfg['masechta']), None)
+        name = 'library' if m and m.get('season') is None else 'season'
+    t = dict(THEMES[name], name=name)
+    if t['watermark']:
+        m = next((m for m in json.load(open(os.path.join(REPO, 'content/masechtos.json'))) if m['name'] == cfg['masechta']), {})
+        t['he'] = m.get('he', '')
+    return t
+
+def head():
+    """The page head for the current theme."""
+    h = HEAD.replace('#0f2680 0%,#0e2479 45%,#081a63 100%)', T['bg'][len('linear-gradient(180deg,'):]).replace('#bcd0ff', T['soft'])
+    return h.replace('</style>', T['css'] + '\n</style>')
+
+def ornaments(top):
+    """Library look only: an inset double frame and the masechta's name in Hebrew, faint, behind the Rav."""
+    if not T['watermark']: return ''
+    return f'<div class="frame"></div><div class="wm" style="top:{top}px">{T.get("he", "")}</div>'
+
 BRAND = '<div class="brand"><div class="he">עין יעקב</div><div class="en">EIN YAAKOV · RABBI CHAIM FOGELMAN</div></div>'
 
 def shoot(html_path, png_path):
@@ -119,7 +164,7 @@ LAYOUTS = {
         suffix='clip',
         css=' .brand{top:280px} .p{top:445px;height:545px} .hook{top:985px;font-size:66px} .sub{top:1160px} .rule{top:1214px}',
         extra='<div class="cta" style="top:1600px"><div class="l1">Listen to the whole shiur</div><div class="l2">einyaakovshiur.com</div><div class="l3">Spotify · Apple Podcasts</div></div>',
-        cap_margins=(110, 110, 1268), wave=(90, 1470, 900, 100), bar=1772,
+        wm=420, cap_margins=(110, 110, 1268), wave=(90, 1470, 900, 100), bar=1772,
         end_css='top:990px;left:60px;right:60px', end_title=84, end_link=50,
         end_extra=('<div style="margin-top:22px;font-weight:600;font-size:26px;letter-spacing:.12em;opacity:.8;text-transform:uppercase">Also on Spotify · Apple Podcasts · Amazon Music</div>'
                    '<div style="margin-top:40px;font-weight:600;font-size:30px;opacity:.85">New shiur every week</div>')),
@@ -127,7 +172,7 @@ LAYOUTS = {
         suffix='short',
         css=' .brand{top:150px} .p{top:305px;height:465px} .hook{top:770px;font-size:62px} .sub{top:935px} .rule{display:none}',
         extra='<div class="cta" style="top:1372px;left:80px;right:180px"><div class="l1" style="font-size:28px">Full shiur · <b style="font-weight:800">einyaakovshiur.com</b></div></div>',
-        cap_margins=(80, 190, 1030), wave=(80, 1240, 740, 90), bar=None,
+        wm=300, cap_margins=(80, 190, 1030), wave=(80, 1240, 740, 90), bar=None,
         end_css='top:780px;left:80px;right:180px', end_title=74, end_link=40,
         end_extra='<div style="margin-top:34px;font-weight:700;font-size:32px;opacity:.9">Subscribe for a new shiur every week</div>'),
 }
@@ -137,23 +182,31 @@ def cover_markup(cfg, c, L, duo):
     In the Shorts version the title stays left of the button column and nothing sits below y=1480."""
     short = L['suffix'] == 'short'
     right = 180 if short else 70
-    kicker = c.get('kicker', 'A story from the Gemara')
+    kicker = c.get('kicker', T['kicker'])
     title = c['cover_title'].replace("'", "’")
     foot = '' if short else (
-        '<div style="position:absolute;top:1690px;left:0;right:0;text-align:center;font-weight:700;font-size:34px;color:#c9d5ff">'
-        f'Listen to the whole shiur · <span style="color:#ffd76a">{cfg["link"]}</span></div>')
+        '<div style="position:absolute;top:1690px;left:0;right:0;text-align:center;font-weight:700;font-size:34px;color:{T["soft2"]}">'
+        f'Listen to the whole shiur · <span style="color:{T["accent"]}">{cfg["link"]}</span></div>')
     top = 0 if short else 70
-    return f'''<style>.brand{{top:{150 + top}px!important}}</style><div class="c" style="background:radial-gradient(120% 70% at 50% 28%,#2d55ef 0%,#0f2680 55%,#081a63 100%)">
- {BRAND}
+    return f'''<style>.brand{{top:{150 + top}px!important}}</style><div class="c" style="background:{T['glow']}">
+ {ornaments(390 + top)}{BRAND}
  <img class="p" src="data:image/png;base64,{duo}" style="top:{305 + top}px;height:635px">
  <div style="position:absolute;top:{1010 + top}px;left:70px;right:{right}px;text-align:left">
-  <div style="display:inline-block;background:#ffd76a;color:#081a63;font-weight:800;font-size:32px;letter-spacing:.12em;text-transform:uppercase;padding:10px 22px;border-radius:8px">{kicker}</div>
+  <div style="display:inline-block;background:{T['accent']};color:{T['accent_ink']};font-weight:800;font-size:32px;letter-spacing:.12em;text-transform:uppercase;padding:10px 22px;border-radius:8px">{kicker}</div>
   <div style="margin-top:26px;font-weight:800;font-size:{c.get('cover_size', 112)}px;line-height:1.0;letter-spacing:-.02em;text-wrap:balance">{title}</div>
-  <div style="margin-top:28px;font-weight:700;font-size:34px;color:#c9d5ff;letter-spacing:.03em">Ein Yaakov {c.get('from', cfg['masechta'])} · Rabbi Chaim Fogelman</div>
+  <div style="margin-top:28px;font-weight:700;font-size:34px;color:{T['soft2']};letter-spacing:.03em">Ein Yaakov {c.get('from', cfg['masechta'])} · Rabbi Chaim Fogelman</div>
  </div>{foot}</div></body></html>'''
 
 def build(cfg, c, W, only=None):
+    global T
+    T = theme_for(cfg)
     n, slug = c['id'], cfg['slug']
+    if os.environ.get('STILLS'):
+        # STILLS=1: render only the thumbnail, background and end card for each layout (no audio needed)
+        duo = base64.b64encode(open(DUO, 'rb').read()).decode()
+        for fmt, L in LAYOUTS.items():
+            if not only or fmt == only: render(cfg, c, W, L, [], None, 0, duo, stills=True)
+        return
     duo = base64.b64encode(open(DUO, 'rb').read()).decode()
     win = os.path.join(W, f'{slug}-clip{n}.mp3')
     if not os.path.exists(win):
@@ -237,14 +290,14 @@ def build(cfg, c, W, only=None):
         for wi, w in enumerate(ch):
             t0 = w['s'] if wi else (ch[0]['s'] if ci == 0 else chunks[ci - 1][-1]['e'])
             t1 = ch[wi + 1]['s'] if wi + 1 < len(ch) else nxt
-            parts = [(r'{\c&H6AD7FF&}' if k == wi else (r'{\c&HFFFFFF&\alpha&H00&}' if k < wi else r'{\c&HFFFFFF&\alpha&H70&}')) + x['w']
+            parts = [(r'{\c' + T['cap_hi'] + '}' if k == wi else (r'{\c&HFFFFFF&\alpha&H00&}' if k < wi else r'{\c&HFFFFFF&\alpha&H70&}')) + x['w']
                      for k, x in enumerate(ch)]
             ev.append(f'Dialogue: 0,{ass_time(t0)},{ass_time(t1)},Cap,,0,0,0,,' + ' '.join(parts))
     open(os.path.join(W, f'ein-yaakov-{slug}-clip{n}.txt'), 'w').write(cta_text(cfg, c))
     for fmt, L in LAYOUTS.items():
         if not only or fmt == only: render(cfg, c, W, L, ev, wav, dur, duo)
 
-def render(cfg, c, W, L, ev, wav, dur, duo):
+def render(cfg, c, W, L, ev, wav, dur, duo, stills=False):
     n, slug, sx = c['id'], cfg['slug'], L['suffix']
     ml, mr, mv = L['cap_margins']
     ass = os.path.join(W, f'{slug}-{sx}{n}.ass')
@@ -257,25 +310,26 @@ ScaledBorderAndShadow: yes
 
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
-Style: Cap,Figtree ExtraBold,68,&H00FFFFFF,&H00FFFFFF,&H80631A08,&H00000000,0,0,0,0,100,100,0,0,1,3,0,8,{ml},{mr},{mv},1
+Style: Cap,Figtree ExtraBold,68,&H00FFFFFF,&H00FFFFFF,{T['cap_ol']},&H00000000,0,0,0,0,100,100,0,0,1,3,0,8,{ml},{mr},{mv},1
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
 """ + '\n'.join(ev) + '\n')
 
-    head = HEAD.replace('</style>', L['css'] + '\n</style>')
+    hd = head().replace('</style>', L['css'] + '\n</style>')
+    lib = '<div class="tag">From the library</div>' if T['watermark'] else ''
     bg_html, bg = os.path.join(W, f'bg-{sx}{n}.html'), os.path.join(W, f'bg-{sx}{n}.png')
-    open(bg_html, 'w').write(head + f'''<div class="c">{BRAND}<img class="p" src="data:image/png;base64,{duo}">
- <div class="hook">{c['hook']}</div><div class="sub">{c['sub']}</div><div class="rule"></div>
+    open(bg_html, 'w').write(hd + f'''<div class="c">{ornaments(L['wm'])}{BRAND}<img class="p" src="data:image/png;base64,{duo}">
+ <div class="hook">{c['hook']}</div><div class="sub">{c['sub']}{('<br>' + lib) if lib else ''}</div><div class="rule"></div>
  {L['extra']}
 </div></body></html>''')
     shoot(bg_html, bg)
     end_html, endp = os.path.join(W, f'end-{sx}{n}.html'), os.path.join(W, f'end-{sx}{n}.png')
-    open(end_html, 'w').write(head + f'''<div class="c">{BRAND}<img class="p" src="data:image/png;base64,{duo}" style="opacity:.55">
+    open(end_html, 'w').write(hd + f'''<div class="c">{ornaments(L['wm'])}{BRAND}<img class="p" src="data:image/png;base64,{duo}" style="opacity:.55">
  <div style="position:absolute;{L['end_css']};text-align:center">
   <div style="font-weight:800;font-size:{L['end_title']}px;line-height:1.08">Listen to the<br>whole shiur</div>
   <div style="margin:40px auto 0;width:90px;height:3px;background:rgba(255,255,255,.35);border-radius:2px"></div>
-  <div style="margin-top:40px;font-weight:800;font-size:{L['end_link']}px;color:#ffd76a">{cfg['link']}</div>
+  <div style="margin-top:40px;font-weight:800;font-size:{L['end_link']}px;color:{T['accent']}">{cfg['link']}</div>
   {L['end_extra']}
  </div></div></body></html>''')
     shoot(end_html, endp)
@@ -283,18 +337,20 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
     cover = None
     if c.get('cover_title'):
         cover_html, cover = os.path.join(W, f'cover-{sx}{n}.html'), os.path.join(W, f'cover-{sx}{n}.png')
-        open(cover_html, 'w').write(head + cover_markup(cfg, c, L, duo))
+        open(cover_html, 'w').write(hd + cover_markup(cfg, c, L, duo))
         shoot(cover_html, cover)
         ff('-i', cover, '-q:v', '2', os.path.join(W, f'ein-yaakov-{slug}-{sx}{n}-thumbnail.jpg'))
 
+    if stills:
+        print(f'stills for {slug} {sx}{n} ({T["name"]} theme) in {W}'); return
     wx, wy, ww, wh = L['wave']
     fc = (f"[1:a]asplit=2[aout][aw];[aw]showwaves=s={ww}x{wh}:mode=cline:colors=white@0.85:rate=30:scale=sqrt:draw=full[wv];"
           f"[0:v][wv]overlay={wx}:{wy}:format=auto[v1];")
     if L['bar'] is not None:
         # progress bar: a gold bar slides in from the left; the left margin is repainted in the background color
         y = L['bar']
-        fc += (f"color=c=0xFFD76A:s=900x6:r=30[bar];[v1]drawbox=x=90:y={y}:w=900:h=6:color=white@0.22:t=fill[v1b];"
-               f"[v1b][bar]overlay=x='90-900+900*t/{dur:.2f}':y={y}:eval=frame[v2];[v2]drawbox=x=0:y={y}:w=90:h=6:color=0x091C66:t=fill,")
+        fc += (f"color=c=0x{T['accent'][1:].upper()}:s=900x6:r=30[bar];[v1]drawbox=x=90:y={y}:w=900:h=6:color=white@0.22:t=fill[v1b];"
+               f"[v1b][bar]overlay=x='90-900+900*t/{dur:.2f}':y={y}:eval=frame[v2];[v2]drawbox=x=0:y={y}:w=90:h=6:color={T['edge']}:t=fill,")
     else:
         fc += "[v1]"
     fc += f"ass={ass}:fontsdir={FONTS},format=yuv420p"
