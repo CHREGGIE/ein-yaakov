@@ -20,6 +20,10 @@ and description. Pass --only whatsapp or --only shorts to build one version. PRE
 caption text and length without rendering, for checking `fixes`.
 Optional per clip: `skip` ([[from, to], ...] in shiur seconds) drops side comments from inside the clip;
 `cover_title` (+ `kicker`, `cover_size`) adds a thumbnail frame for the first 1.2 s and saves it as a JPG.
+Optional, per clip or for the whole config: `music` (a WAV path in the repo, e.g. assets/clips/music/...) plays alone
+for `music_intro` seconds (default 3) under the thumbnail, ducks to a quiet bed under the first sentences and fades out,
+then comes back softly under the end card. `voice: "strong"` adds an RNNoise pass (assets/clips/rnnoise/sh.rnnn) and a
+tighter gate, for recordings with people talking in the background.
 Needs ffmpeg with libass, node with playwright, and the venv with faster-whisper.
 """
 import base64, json, os, subprocess, sys
@@ -188,10 +192,38 @@ def build(cfg, c, W, only=None):
     wav = os.path.join(W, f'{slug}-clip{n}.wav')
     parts = ''.join(f'[0:a]atrim={a:.2f}:{b:.2f},asetpts=PTS-STARTPTS,afade=t=in:d=0.04,afade=t=out:st={b - a - 0.04:.2f}:d=0.04[p{k}];'
                     for k, (a, b) in enumerate(keep))
-    chain = ('highpass=f=100,afftdn=nr=30:nf=-40:tn=1,agate=threshold=0.02:range=0.25:attack=5:release=250:ratio=3,'
-             f'loudnorm=I=-15:TP=-1.5:LRA=9,afade=t=in:d=0.15,afade=t=out:st={dur - 0.6:.2f}:d=0.6')
+    if c.get('voice', cfg.get('voice')) == 'strong':
+        # RNNoise strips most of the room chatter; the gate then holds the gaps between phrases down
+        rnn = os.path.join(REPO, 'assets/clips/rnnoise/sh.rnnn')
+        clean = (f'highpass=f=90,lowpass=f=8000,arnndn=m={rnn}:mix=0.9,afftdn=nr=20:nf=-42:tn=1,'
+                 'agate=threshold=0.035:range=0.12:attack=4:release=180:ratio=4,'
+                 'equalizer=f=3000:t=q:w=1.2:g=2,acompressor=threshold=0.1:ratio=2.5:attack=10:release=200,')
+    else:
+        clean = 'highpass=f=100,afftdn=nr=30:nf=-40:tn=1,agate=threshold=0.02:range=0.25:attack=5:release=250:ratio=3,'
+    chain = clean + f'loudnorm=I=-15:TP=-1.5:LRA=9,afade=t=in:d=0.15,afade=t=out:st={dur - 0.6:.2f}:d=0.6'
     ff('-i', win, '-filter_complex', parts + ''.join(f'[p{k}]' for k in range(len(keep))) + f'concat=n={len(keep)}:v=0:a=1,{chain}[a]',
        '-map', '[a]', '-ar', '44100', '-ac', '1', '-c:a', 'pcm_s16le', wav)
+    c['_intro'], c['_endwav'] = 0, None
+    mus = c.get('music', cfg.get('music'))
+    if mus:
+        # music alone for `intro` s, a 1.5 s duck to a quiet bed (-22 dB) under the voice, gone by intro + 9 s
+        intro = float(c.get('music_intro', cfg.get('music_intro', 3)))
+        mpath, voice = os.path.join(REPO, mus), wav.replace('.wav', '-voice.wav')
+        os.replace(wav, voice)
+        d1, bed = intro + 1.5, 0.08
+        vol = f"volume='if(lt(t,{intro}),1,if(lt(t,{d1}),1-{1 - bed}*(t-{intro})/1.5,{bed}))':eval=frame"
+        ff('-i', voice, '-stream_loop', '-1', '-i', mpath, '-filter_complex',
+           f'[1:a]aformat=sample_rates=44100:channel_layouts=mono,atrim=0:{intro + 9},loudnorm=I=-17:TP=-2,'
+           f'afade=t=in:d=0.4,{vol},afade=t=out:st={intro + 5.5}:d=3.5[m];'
+           f'[0:a]adelay={int(intro * 1000)}:all=1,apad=pad_dur=0.1[v];[m][v]amix=inputs=2:duration=longest:normalize=0,'
+           'alimiter=limit=0.79:level=disabled[a]', '-map', '[a]', '-ar', '44100', '-ac', '1', '-c:a', 'pcm_s16le', wav)
+        endwav = wav.replace('.wav', '-end.wav')
+        ff('-stream_loop', '-1', '-i', mpath, '-filter_complex',
+           'aformat=sample_rates=44100:channel_layouts=mono,atrim=4:6.5,asetpts=PTS-STARTPTS,loudnorm=I=-20:TP=-2,'
+           'afade=t=in:d=0.5,afade=t=out:st=1.3:d=1.2[a]', '-map', '[a]', '-ar', '44100', '-ac', '1', '-c:a', 'pcm_s16le', endwav)
+        for w in ws: w['s'] += intro; w['e'] += intro
+        dur += intro
+        c['_intro'], c['_endwav'] = intro, endwav
 
     # captions: ~30-character chunks; the spoken word is gold, said words white, upcoming words dim
     chunks, cur = [], []
@@ -268,8 +300,9 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
     fc += f"ass={ass}:fontsdir={FONTS},format=yuv420p"
     extra_in = []
     if cover:
-        fc += "[vm];[2:v]format=yuva420p,fade=t=out:st=1.2:d=0.35:alpha=1[cv];[vm][cv]overlay=0:0:eof_action=pass,format=yuv420p[vout]"
-        extra_in = ['-loop', '1', '-framerate', '30', '-t', '1.6', '-i', cover]
+        hold = max(1.2, c.get('_intro', 0) - 0.4)
+        fc += f"[vm];[2:v]format=yuva420p,fade=t=out:st={hold}:d=0.35:alpha=1[cv];[vm][cv]overlay=0:0:eof_action=pass,format=yuv420p[vout]"
+        extra_in = ['-loop', '1', '-framerate', '30', '-t', f'{hold + 0.4:.2f}', '-i', cover]
     else:
         fc += "[vout]"
     main = os.path.join(W, f'main-{sx}{n}.mp4')
@@ -277,7 +310,8 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
        '-t', f'{dur:.2f}', '-r', '30', '-c:v', 'libx264', '-preset', 'medium', '-crf', '20', '-pix_fmt', 'yuv420p',
        '-c:a', 'aac', '-b:a', '128k', main)
     out = os.path.join(W, f'ein-yaakov-{slug}-{sx}{n}.mp4')
-    ff('-i', main, '-loop', '1', '-framerate', '30', '-t', '2.5', '-i', endp, '-f', 'lavfi', '-t', '2.5', '-i', 'anullsrc=r=44100:cl=mono',
+    end_audio = ['-i', c['_endwav']] if c.get('_endwav') else ['-f', 'lavfi', '-t', '2.5', '-i', 'anullsrc=r=44100:cl=mono']
+    ff('-i', main, '-loop', '1', '-framerate', '30', '-t', '2.5', '-i', endp, *end_audio,
        '-filter_complex', '[1:v]format=yuv420p,fade=t=in:d=0.3[e];[2:a]aformat=sample_rates=44100:channel_layouts=mono[ea];'
                           '[0:a]aformat=sample_rates=44100:channel_layouts=mono[ma];[0:v][ma][e][ea]concat=n=2:v=1:a=1[v][a]',
        '-map', '[v]', '-map', '[a]', '-r', '30', '-c:v', 'libx264', '-preset', 'medium', '-crf', '20', '-pix_fmt', 'yuv420p',

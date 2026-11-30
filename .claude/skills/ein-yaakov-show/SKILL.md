@@ -195,7 +195,10 @@ SCRATCH=$SCRATCH $SCRATCH/venv/bin/python pipeline/clips/makeclip.py pipeline/cl
   - `ein-yaakov-<slug>-clipN.txt` with the WhatsApp caption, the Shorts title (with its length checked against the 100-character limit) and the Shorts description. Send Greg the text with the videos.
 - **Step 3: look before sending.** Pull a frame (`ffmpeg -ss 10 -i clip.mp4 -frames:v 1 f.png`) and check the captions. For a Short, also check it against the YouTube buttons: draw red boxes over the bottom 420 px, and over x≥910 between y=1000 and y=1500, and confirm nothing important is underneath.
 - **WhatsApp lays its progress bars and name over the top of a Status,** so the WhatsApp layout starts the brand at y=280 and the photo at y=390. The photo is shifted (`translateX(-43.5%)`) because the Rav sits left of center in the source photo; keep his face centered if the photo changes.
-- **Audio stays voice only.** Greg asked for no music. The clip chain is highpass, denoise (afftdn nr=30) and a gentle gate. Don't add a compressor: it pumped up the room noise.
+- **Audio.** By default clips are voice only: highpass, denoise (afftdn nr=30) and a gentle gate. For YouTube Shorts Greg asked (Nov 30) for intro music and less background talking:
+  - `"music": "assets/clips/music/BPM65_Em_Lush_Full_Mix.wav"` plays the Splice loop alone for 3 s under the thumbnail, ducks to -22 dB under the first sentences, fades out, and returns softly under the end card. The WAV is not in git (Splice license: no redistributing raw samples). If it's missing, re-download asset `6f12658d-455b-43e9-9e1f-8c8b4566e6d1` with the Splice tool; a repeat download costs no credit. Ask Greg before spending a credit on a new sound.
+  - `"voice": "strong"` adds RNNoise (`assets/clips/rnnoise/sh.rnnn`, also not in git; fetch from raw.githubusercontent.com/GregorR/rnnoise-models/master/somnolent-hogwash-2018-09-01/sh.rnnn) and a tighter gate. It made the gaps between phrases about 12 dB quieter on Kesuvos 9.
+  - For a tight edit, cut the Aramaic where the Rav repeats it in English, the "amar lei" lead-ins and long pauses with `skip`. Read the words file (`WORKDIR/<slug>-clipN.words.json`, times relative to `at`) to place each cut in a gap between words.
 - **Send the original MP4s.** A copy saved back from WhatsApp is recompressed and looks soft on YouTube.
 
 ## 8. Copy to send with clips
