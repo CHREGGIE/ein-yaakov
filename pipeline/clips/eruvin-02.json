@@ -1,0 +1,29 @@
+{
+ "slug": "eruvin-02",
+ "source": "$SCRATCH/eruvin/out/Eruvin-02.mp3",
+ "link": "einyaakovshiur.com/eruvin/2",
+ "masechta": "Eruvin",
+ "music": "assets/clips/music/BPM65_Em_Lush_Full_Mix.wav",
+ "voice": "strong",
+ "vocab": "Rabbi Akiva, Rabbi Yehoshua HaGarsi, prison, netilas yadayim, mitzvah, Rabbanan, divrei sofrim, chachamim, Kiddush Hashem, Rambam",
+ "clips": [
+  {
+   "id": 1,
+   "at": 2672,
+   "window": 200,
+   "end_word": "amcha.",
+   "hook": "Rabbi Akiva's<br>water in prison",
+   "sub": "A story · Ein Yaakov Eruvin 21b",
+   "cover_title": "Rabbi Akiva's water in prison",
+   "from": "Eruvin 21b",
+   "cta": "Rabbi Akiva in a Roman prison, with half a cup of water. Drink it, or wash with it?",
+   "tags": [
+    "#RabbiAkiva",
+    "#NetilasYadayim",
+    "#Mesirus"
+   ],
+   "shorts_title": "Rabbi Akiva's water in prison | Ein Yaakov Eruvin 21b | Rabbi Chaim Fogelman",
+   "blurb": "Rabbi Akiva sat in a Roman prison, and his student Rabbi Yehoshua brought him water every day. One day the guard poured half of it out. \"Give me the water to wash my hands.\" Rabbi Chaim Fogelman tells the story from Ein Yaakov, Eruvin 21b, and asks why Rabbi Akiva would risk his life for a mitzvah of the Rabbanan."
+  }
+ ]
+}

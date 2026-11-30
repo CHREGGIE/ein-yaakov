@@ -1,0 +1,29 @@
+{
+ "slug": "eruvin-03",
+ "source": "$SCRATCH/eruvin/out/Eruvin-03.mp3",
+ "link": "einyaakovshiur.com/eruvin/3",
+ "masechta": "Eruvin",
+ "music": "assets/clips/music/BPM65_Em_Lush_Full_Mix.wav",
+ "voice": "strong",
+ "vocab": "the Tzemach Tzedek, gabbai, rubles, tzedakah, kedusha, Shlomo HaMelech",
+ "clips": [
+  {
+   "id": 1,
+   "at": 380,
+   "window": 95,
+   "end_word": "piles.",
+   "hook": "The Tzemach Tzedek's<br>piles of coins",
+   "sub": "A story · Ein Yaakov Eruvin 21b",
+   "cover_title": "The Tzemach Tzedek's piles of coins",
+   "from": "Eruvin 21b",
+   "cta": "Why did the Tzemach Tzedek keep sorting the tzedakah coins into piles?",
+   "tags": [
+    "#TzemachTzedek",
+    "#Tzedakah",
+    "#Chabad"
+   ],
+   "shorts_title": "The Tzemach Tzedek's piles of coins | Rabbi Chaim Fogelman",
+   "blurb": "Every time the gabbai brought in the collections, the Tzemach Tzedek sorted the coins into piles. So one day the gabbai mixed them up. Rabbi Chaim Fogelman tells the story from Ein Yaakov, Eruvin 21b: the same coin can carry a different kedusha, depending on how it was given."
+  }
+ ]
+}

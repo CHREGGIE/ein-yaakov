@@ -1,0 +1,48 @@
+{
+ "slug": "eruvin-01",
+ "source": "$SCRATCH/eruvin/out/Eruvin-01.mp3",
+ "link": "einyaakovshiur.com/eruvin/1",
+ "masechta": "Eruvin",
+ "music": "assets/clips/music/BPM65_Em_Lush_Full_Mix.wav",
+ "voice": "strong",
+ "vocab": "Rabbi Bukiet, Lubavitch, shluchim, New Hampshire, Satmar Rav, Satmar chassid, the Rebbe, yechidus, bracha, Chagigah, siyum, poshei Yisrael, rimon, pomegranate, teshuvah",
+ "clips": [
+  {
+   "id": 1,
+   "at": 2812,
+   "window": 140,
+   "end_word": "yisrael?",
+   "end_after": "question",
+   "hook": "Full of mitzvos<br>like a pomegranate",
+   "sub": "A story of the Rebbe · Ein Yaakov Eruvin 19a",
+   "cover_title": "The Satmar chassid and the Rebbe",
+   "from": "Eruvin 19a",
+   "cta": "A Satmar chassid in the Rebbe's yechidus, and two very different questions about the same Gemara.",
+   "tags": [
+    "#TheRebbe",
+    "#Satmar",
+    "#AhavasYisrael"
+   ],
+   "shorts_title": "The Satmar chassid in the Rebbe's yechidus | Full of mitzvos like a pomegranate | Rabbi Chaim Fogelman",
+   "blurb": "A Satmar chassid with no children comes late at night for a bracha from the Lubavitcher Rebbe. The Rebbe asks him what he heard from the Satmar Rav on the Gemara that even the empty ones of Yisrael are full of mitzvos like a pomegranate, and then tells him his own question. Rabbi Chaim Fogelman tells the story from Ein Yaakov, Eruvin 19a."
+  },
+  {
+   "id": 2,
+   "at": 1270,
+   "window": 75,
+   "end_word": "fence.",
+   "hook": "The nails<br>in the fence",
+   "sub": "A story · Ein Yaakov Eruvin 18b",
+   "cover_title": "The nails in the fence",
+   "from": "Eruvin 18b",
+   "cta": "A boy with a temper, a box of nails and a fence. What's left after teshuvah?",
+   "tags": [
+    "#Teshuvah",
+    "#Anger",
+    "#Torah"
+   ],
+   "shorts_title": "The nails in the fence: what teshuvah leaves behind | Rabbi Chaim Fogelman",
+   "blurb": "Every time the boy lost his temper, he hammered a nail into the fence. Then he pulled them all out, and his father showed him the holes. Rabbi Chaim Fogelman on Adam's teshuvah and why teshuvah needs new fences, from Ein Yaakov, Eruvin 18b."
+  }
+ ]
+}
