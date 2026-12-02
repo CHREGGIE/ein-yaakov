@@ -1,0 +1,48 @@
+{
+ "masechta": "kesuvos",
+ "number": 10,
+ "status": "drafted",
+ "in_feed": true,
+ "given_on": "2026-12-01",
+ "title": "Better to Jump Into a Furnace",
+ "daf_start": "67b",
+ "daf_end": "69a",
+ "summary": "Mar Ukva slips four zuz under a poor man's door every day, and when the man comes out to see who it is, Mar Ukva and his wife run into a hot oven rather than shame him. \"Better to throw yourself into a furnace than embarrass someone in public,\" learned from Tamar. Then Mar Ukva's 400 zuz on Erev Yom Kippur and his tzedakah ledger, Abba's coins hanging behind his back, why we thank the swindlers, and why turning away from tzedakah is compared to avodah zarah.",
+ "key_ideas": [
+  "Tzedakah given so the poor person never knows who gave it is among its highest levels.",
+  "It is better to throw yourself into a furnace than to embarrass another person in public.",
+  "Give without investigating too much: as you judge others, Hashem, your shadow, judges you.",
+  "One who turns his eyes away from tzedakah denies that everything he has comes from Hashem."
+ ],
+ "sources": [
+  {"title": "Tamar and Yehudah: \"Recognize, please\"", "start": 616},
+  {"title": "The Rebbe's answer on tefillin on Chol Hamoed", "start": 985},
+  {"title": "The Rambam's levels of tzedakah", "start": 1594},
+  {"title": "The Baal Shem Tov: \"Hashem is your shadow\"", "start": 2085},
+  {"title": "Reb Levi Yitzchak of Berditchev's sukkah", "start": 2180}
+ ],
+ "chapters": [
+  {"start": 0, "title": "Where we are holding"},
+  {"start": 32, "title": "A gift or a loan?"},
+  {"start": 164, "title": "The rich man who won't feed himself"},
+  {"start": 241, "title": "Mar Ukva's four zuz under the door"},
+  {"start": 364, "title": "\"Who keeps giving me this money?\""},
+  {"start": 588, "title": "Better to jump into a furnace"},
+  {"start": 684, "title": "Why was Mar Ukva so careful?"},
+  {"start": 875, "title": "Why isn't it yehareg v'al yaavor?"},
+  {"start": 933, "title": "Tefillin at night, tefillin on Chol Hamoed"},
+  {"start": 1033, "title": "Was Tamar really ready to burn?"},
+  {"start": 1148, "title": "400 zuz on Erev Yom Kippur"},
+  {"start": 1229, "title": "Sprinkling old wine"},
+  {"start": 1396, "title": "Mar Ukva's tzedakah ledger"},
+  {"start": 1486, "title": "How could he give away half?"},
+  {"start": 1560, "title": "Abba's coins behind his back"},
+  {"start": 1660, "title": "Silver dishes or gold dishes?"},
+  {"start": 1866, "title": "Thank the swindlers"},
+  {"start": 2085, "title": "\"Hashem is your shadow\""},
+  {"start": 2239, "title": "Turning away from tzedakah"},
+  {"start": 2495, "title": "One who pretends to be blind"},
+  {"start": 2570, "title": "Rav Anan, Rav Huna and Mar Ukva"},
+  {"start": 2848, "title": "Who sits at the head of the house of mourning"}
+ ]
+}

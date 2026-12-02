@@ -12,9 +12,9 @@ M=$(ffmpeg -hide_banner -nostats -i "$IN" -af "$PRE,loudnorm=$TARGET:print_forma
 get() { echo "$M" | sed -n "s/.*\"$1\" : \"\([^\"]*\)\".*/\1/p"; }
 LN="loudnorm=$TARGET:measured_I=$(get input_i):measured_TP=$(get input_tp):measured_LRA=$(get input_lra):measured_thresh=$(get input_thresh):offset=$(get target_offset):linear=true"
 # Encode, then check the true peak; if MP3 overshoot left it above -1 dBTP,
-# re-encode with a lower limiter ceiling (-3, -4, -5 dBFS).
+# re-encode with a lower limiter ceiling (-3 down to -7 dBFS).
 DIR="$(cd "$(dirname "$0")" && pwd)"
-for LIMIT in 0.708 0.631 0.562; do
+for LIMIT in 0.708 0.631 0.562 0.501 0.447; do
   POST="$LN,alimiter=limit=$LIMIT:level=disabled,aresample=44100"
   ffmpeg -hide_banner -nostats -loglevel error -y -i "$IN" -af "$PRE,$POST" -ac 1 -ar 44100 -c:a libmp3lame -b:a 64k "$OUT"
   TP=$("$DIR/measure.sh" "$OUT" | awk '{print $2}')
