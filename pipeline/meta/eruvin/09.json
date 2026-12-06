@@ -1,0 +1,46 @@
+{
+ "masechta": "eruvin",
+ "number": 9,
+ "status": "drafted",
+ "in_feed": false,
+ "given_on": null,
+ "title": "Don't Rule in Front of Your Rebbe",
+ "daf_start": "62b",
+ "daf_end": "63a",
+ "summary": "How careful a talmid must be not to rule on a halachah in his rebbe's place: even a simple question already written in Megillas Taanis, and Ravina, who visiting Mechoza, sent his host to show the knife to Rava. Then Ravina putting a man in cherem in front of Rav Ashi, the sons of Aharon who ruled in front of Moshe, the talmid of Rabbi Eliezer who did not live out the year, Elihu who was afraid to speak before his elders, and Reb Boruch of Mezhebuzh and the chassid who spoke against the Alter Rebbe.",
+ "key_ideas": [
+  "Where there is a rav in town, the question goes to him.",
+  "Ruling on a halachah in front of one's rebbe is a grave sin, even when the answer is right.",
+  "Speaking against a tzaddik has a price, even if the tzaddik himself forgives.",
+  "A person must add his own fire to the fire that comes from Heaven."
+ ],
+ "sources": [
+  {"title": "The Ben Yehoyada: four reasons the punishment is a snake", "start": 1241},
+  {"title": "Reb Boruch of Mezhebuzh and the chassid who left town before the Alter Rebbe came", "start": 1626}
+ ],
+ "chapters": [
+  {"start": 0, "title": "Where we are holding"},
+  {"start": 33, "title": "Ruling where there is a rav in town"},
+  {"start": 63, "title": "Megillas Taanis"},
+  {"start": 141, "title": "An egg in kutach"},
+  {"start": 212, "title": "Rav Hamnuna and Rav Chisda"},
+  {"start": 386, "title": "Ravina and the shochet's knife"},
+  {"start": 604, "title": "Why Ravina could rule there"},
+  {"start": 643, "title": "Stopping someone from doing wrong"},
+  {"start": 661, "title": "Ravina's cherem in front of Rav Ashi"},
+  {"start": 740, "title": "\"No wisdom and no counsel against Hashem\""},
+  {"start": 843, "title": "Nobody told the Rebbe what to do"},
+  {"start": 875, "title": "The sons of Aharon"},
+  {"start": 912, "title": "Adding your own fire"},
+  {"start": 1016, "title": "Rabbi Eliezer's talmid"},
+  {"start": 1122, "title": "Why the Gemara gives his name"},
+  {"start": 1220, "title": "Bitten by a snake"},
+  {"start": 1331, "title": "Elihu: \"I was afraid\""},
+  {"start": 1402, "title": "Even if the rav forgives"},
+  {"start": 1437, "title": "The dropped esrog"},
+  {"start": 1523, "title": "Elazar ruled in front of Moshe"},
+  {"start": 1626, "title": "Reb Boruch of Mezhebuzh and the Alter Rebbe"},
+  {"start": 1855, "title": "The rich man who lost everything"},
+  {"start": 2026, "title": "A soldier's story"}
+ ]
+}

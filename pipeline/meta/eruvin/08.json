@@ -1,0 +1,50 @@
+{
+ "masechta": "eruvin",
+ "number": 8,
+ "status": "drafted",
+ "in_feed": false,
+ "given_on": null,
+ "title": "Four Hundred Times",
+ "daf_start": "54b",
+ "daf_end": "58a",
+ "summary": "Rav Preida teaches a slow talmid four hundred times, then four hundred more, and is offered four hundred extra years or the World to Come for himself and his generation. Rav Chisda: Torah is acquired only with signs, and it is not in heaven or across the sea, not with the arrogant and not with travelling merchants. Then the camp of Yisrael in the desert, the Gemara's warnings about living in huts and in a town without vegetables, the steep roads that made Rabbi Yehuda old, and why a measuring rope is made of flax.",
+ "key_ideas": [
+  "Teach a talmid as many times as it takes, even four hundred times.",
+  "Torah is retained through signs and review; make yourself reminders.",
+  "Torah is not found with one who thinks he is above everyone else.",
+  "Torah is worth going to the heavens and across the sea for; certainly worth learning one more time."
+ ],
+ "sources": [
+  {"title": "Rabbi Galitzki's story of the two birds", "start": 582},
+  {"title": "The Rav's shiur that was sent to the Rebbe", "start": 649},
+  {"title": "Professor Velvel Greene, NASA and the Rebbe", "start": 1154}
+ ],
+ "chapters": [
+  {"start": 0, "title": "Where we are holding"},
+  {"start": 41, "title": "Rav Preida teaches four hundred times"},
+  {"start": 178, "title": "\"I couldn't concentrate\""},
+  {"start": 249, "title": "Four hundred years, or the World to Come"},
+  {"start": 423, "title": "As many times as it takes"},
+  {"start": 494, "title": "Why it is called Talmud"},
+  {"start": 582, "title": "The two birds"},
+  {"start": 649, "title": "A shiur sent to the Rebbe"},
+  {"start": 737, "title": "Torah is acquired only with signs"},
+  {"start": 811, "title": "Acting out the Gemara"},
+  {"start": 876, "title": "Tziyunim: making signs"},
+  {"start": 1018, "title": "Not in heaven, not across the sea"},
+  {"start": 1147, "title": "The Rebbe, NASA and the space shuttle"},
+  {"start": 1298, "title": "Torah is not with the arrogant"},
+  {"start": 1361, "title": "Merchants, peddlers and the necklace"},
+  {"start": 1443, "title": "The camp of Yisrael in the desert"},
+  {"start": 1517, "title": "Going outside the camp"},
+  {"start": 1632, "title": "Those who live in huts"},
+  {"start": 1682, "title": "The path to the Ohel"},
+  {"start": 1816, "title": "Far from the bath house"},
+  {"start": 1861, "title": "A town without vegetables"},
+  {"start": 1925, "title": "Fruit in Eretz Yisrael and orlah"},
+  {"start": 2241, "title": "Is lettuce healthy?"},
+  {"start": 2311, "title": "Garlic, leeks and radishes"},
+  {"start": 2449, "title": "The roads that made Rabbi Yehuda old"},
+  {"start": 2485, "title": "Measuring with a rope of flax"}
+ ]
+}
