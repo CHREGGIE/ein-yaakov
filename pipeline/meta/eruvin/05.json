@@ -1,0 +1,48 @@
+{
+ "masechta": "eruvin",
+ "number": 5,
+ "status": "drafted",
+ "in_feed": false,
+ "given_on": null,
+ "title": "Bested by a Woman, a Girl and a Boy",
+ "daf_start": "53a",
+ "daf_end": "53b",
+ "summary": "Rabbi Yochanan spends eighteen days with Rabbi Oshaya and learns only how to spell one word, yet comes away knowing the heart and wisdom of every talmid. The hearts of the earlier generations were like the door of the Ulam, and ours like a needle's eye. Then why the people of Yehuda kept their learning and the Galileans lost it, the Galilean who asked for \"amar,\" Rebbi's maid speaking in code, and Rabbi Yehoshua ben Chananya, bested only by a woman, a girl and a boy: \"this way is long and short.\"",
+ "key_ideas": [
+  "Even smaller generations stand on the shoulders of the giants who came before them.",
+  "Speaking clearly and precisely is part of remembering what you learn.",
+  "There is a short way that is long, and a long way that is short.",
+  "If the Alter Rebbe went to the Maggid to learn how to daven, we should take our davening more seriously."
+ ],
+ "sources": [
+  {"title": "The Rebbe on why the mishnah of the needle comes last", "start": 721},
+  {"title": "The opening of Tanya: \"long and short\"", "start": 2401},
+  {"title": "The Alter Rebbe chooses the Maggid over the Vilna Gaon", "start": 2543}
+ ],
+ "chapters": [
+  {"start": 0, "title": "Where we are holding"},
+  {"start": 19, "title": "Eighteen days with Rabbi Oshaya"},
+  {"start": 203, "title": "The heart and wisdom of every talmid"},
+  {"start": 333, "title": "Four in a square amah"},
+  {"start": 408, "title": "Like Rabbi Meir in his generation"},
+  {"start": 484, "title": "The door of the Ulam and the eye of a needle"},
+  {"start": 643, "title": "On the shoulders of giants"},
+  {"start": 721, "title": "The needle in the mikvah"},
+  {"start": 961, "title": "A peg in a wall, a finger in wax"},
+  {"start": 1062, "title": "\"If the earlier ones were angels\""},
+  {"start": 1181, "title": "Why Yehuda remembered its learning"},
+  {"start": 1404, "title": "Dovid and Shaul"},
+  {"start": 1501, "title": "\"What color is your tallis?\""},
+  {"start": 1561, "title": "The Galilean who asked for \"amar\""},
+  {"start": 1641, "title": "The woman and the stolen beam"},
+  {"start": 1761, "title": "Speaking in code in Rebbi's house"},
+  {"start": 2001, "title": "\"The two signs of darkness\""},
+  {"start": 2102, "title": "Where is Rabbi Abba hiding?"},
+  {"start": 2161, "title": "Bested by a woman, a girl and a boy"},
+  {"start": 2182, "title": "The woman and the beans"},
+  {"start": 2322, "title": "The girl and the path through the field"},
+  {"start": 2381, "title": "The boy: \"long and short\""},
+  {"start": 2401, "title": "The first page of Tanya"},
+  {"start": 2543, "title": "The Alter Rebbe goes to learn how to daven"}
+ ]
+}
