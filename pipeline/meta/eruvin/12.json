@@ -1,0 +1,52 @@
+{
+ "masechta": "eruvin",
+ "number": 12,
+ "status": "drafted",
+ "in_feed": false,
+ "given_on": null,
+ "title": "In His Cup, His Pocket and His Anger",
+ "daf_start": "65a",
+ "daf_end": "72b",
+ "summary": "Rabbi Chanina: one who holds back from davening when his mind is not clear is forgiven his sins, and Reb Zusha and Reb Elimelech dance in a prison cell where they cannot daven. Then how clear a mind learning and davening need: a crisp north-wind day, Abaye's mother asking for kutach, Rava and the louse, \"we are day workers,\" three days after a journey, and Shmuel who would not daven where beer was brewed. Wine draws out secrets, comforts mourners, and a person is known by his cup, his pocket and his anger.",
+ "key_ideas": [
+  "Davening and learning need a clear, settled mind, and the Gemara treats even small distractions seriously.",
+  "Respect for tefillah can mean holding back from davening when one is not fit to daven.",
+  "Nichnas yayin, yatza sod: drink brings out what is inside a person.",
+  "A person's true self shows in how he drinks, how he spends, how he gets angry and how he laughs."
+ ],
+ "sources": [
+  {"title": "Reb Zusha and Reb Elimelech in prison", "start": 133},
+  {"title": "Rashi: the smell of the beer", "start": 1837}
+ ],
+ "chapters": [
+  {"start": 0, "title": "Where we are holding"},
+  {"start": 46, "title": "Rabbi Chanina: holding back from davening"},
+  {"start": 133, "title": "Reb Zusha and Reb Elimelech in prison"},
+  {"start": 390, "title": "Rav Sheshes when he drank"},
+  {"start": 516, "title": "\"Not when he is in pain\""},
+  {"start": 591, "title": "A day of the north wind"},
+  {"start": 712, "title": "\"If my mother asked me for kutach\""},
+  {"start": 760, "title": "Rava and the louse"},
+  {"start": 840, "title": "Each person serves Hashem his own way"},
+  {"start": 940, "title": "Night was made for learning"},
+  {"start": 1000, "title": "Day and night, chesed and din"},
+  {"start": 1170, "title": "Mar Zutra's sharp shiurim"},
+  {"start": 1246, "title": "\"We are day workers\""},
+  {"start": 1356, "title": "Three days after a journey"},
+  {"start": 1402, "title": "Is Maariv an obligation?"},
+  {"start": 1564, "title": "Before going in to the Rebbe"},
+  {"start": 1681, "title": "No time for tefillin"},
+  {"start": 1801, "title": "Shmuel and the smell of beer"},
+  {"start": 1923, "title": "A tallis over the head"},
+  {"start": 2085, "title": "The mind of seventy elders"},
+  {"start": 2120, "title": "The Rebbe on looking inward"},
+  {"start": 2238, "title": "Nichnas yayin, yatza sod"},
+  {"start": 2482, "title": "Why wine was created"},
+  {"start": 2643, "title": "Wine spilled like water"},
+  {"start": 2701, "title": "His cup, his pocket and his anger"},
+  {"start": 2802, "title": "Yosef: \"By this you will be tested\""},
+  {"start": 2970, "title": "And in his laughter"},
+  {"start": 3075, "title": "Rav Chisda and Rav Sheshes"},
+  {"start": 3118, "title": "Five wives and five servants"}
+ ]
+}

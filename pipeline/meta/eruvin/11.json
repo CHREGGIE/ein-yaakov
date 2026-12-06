@@ -1,0 +1,48 @@
+{
+ "masechta": "eruvin",
+ "number": 11,
+ "status": "drafted",
+ "in_feed": false,
+ "given_on": null,
+ "title": "Rabban Gamliel and the Loaves on the Road",
+ "daf_start": "64b",
+ "daf_end": "65a",
+ "summary": "Walking a mil after a revi'is of wine, then Rabban Gamliel riding from Akko to Keziv the night after Pesach: he finds loaves on the road, calls out to Mavgai the gentile to take them, and the Gemara learns three halachos from one story. A man asks him to undo a neder; he walks three mil, gets off his donkey, wraps himself and sits. Then bread left on the floor, Rabbi Elazar ben Azaryah who can free the whole world from judgment, the drunkenness of Lot, and the baker who prayed for customers.",
+ "key_ideas": [
+  "Every word and act of a tzaddik is something to learn from, as the Gemara learns three halachos from one walk of Rabban Gamliel.",
+  "A neder adds restrictions a person does not need, and its release takes the wisdom of the chachamim.",
+  "Since the Churban, Yidden carry so much that it is hard for anyone to stand in judgment, even over their davening.",
+  "Need is what keeps a person turning to Hashem; the snake has all the dust it wants and never has to ask."
+ ],
+ "sources": [
+  {"title": "The Ben Yehoyada on Rabban Gamliel's journey", "start": 286}
+ ],
+ "chapters": [
+  {"start": 0, "title": "Where we are holding"},
+  {"start": 72, "title": "Walking off a revi'is of wine"},
+  {"start": 200, "title": "Learning from every act of a tzaddik"},
+  {"start": 231, "title": "Rabban Gamliel rides to Keziv"},
+  {"start": 316, "title": "The loaves on the road and Mavgai"},
+  {"start": 425, "title": "Three things learned"},
+  {"start": 491, "title": "How did he know it was a gentile's bread?"},
+  {"start": 658, "title": "The man with a neder"},
+  {"start": 762, "title": "Three mil to Sulam Tzor"},
+  {"start": 872, "title": "Italian wine"},
+  {"start": 982, "title": "How far is a mil?"},
+  {"start": 1050, "title": "The fax machine"},
+  {"start": 1262, "title": "Undoing a neder only while sitting"},
+  {"start": 1491, "title": "\"Like the stab of a sword\""},
+  {"start": 1570, "title": "Food on the ground"},
+  {"start": 1749, "title": "Pick up the bread"},
+  {"start": 1782, "title": "\"I can free the whole world from judgment\""},
+  {"start": 1881, "title": "Drunk, but not from wine"},
+  {"start": 1960, "title": "Even from davening"},
+  {"start": 2073, "title": "Lifting the cup at V'hi she'amdah"},
+  {"start": 2142, "title": "Why the kohanim don't duchen every day"},
+  {"start": 2278, "title": "As drunk as Lot"},
+  {"start": 2360, "title": "The baker who learned"},
+  {"start": 2487, "title": "The snake eats dust"},
+  {"start": 2594, "title": "Kiddush Levanah"},
+  {"start": 2700, "title": "Shalom aleichem"}
+ ]
+}

@@ -1,0 +1,51 @@
+{
+ "masechta": "eruvin",
+ "number": 10,
+ "status": "drafted",
+ "in_feed": false,
+ "given_on": null,
+ "title": "Gadol Talmud Torah",
+ "daf_start": "63a",
+ "daf_end": "64a",
+ "summary": "David Hamelech holds back his words while his rebbe Ira the Yairite is alive, and Yehoshua dies without sons, for speaking up in front of Moshe or for keeping Yisrael from their homes one night. The angel with the drawn sword at Yericho tells Yehoshua he came for the Torah they did not learn: talmud Torah is greater than the korban tamid. Then the man who sleeps in a couple's room, a revi'is of wine and ruling on halachah, Rav Nachman taking back his words, and two Amoraim parting at the river with something new to say.",
+ "key_ideas": [
+  "Staying close to one's rebbe protects a person, as David was protected while Ira was with him.",
+  "Even one word of halachah said in front of one's rebbe carries a heavy price.",
+  "Talmud Torah is greater than the daily offerings, and Torah is what wins the war.",
+  "Part from a friend with a word of halachah, and he will remember you by it."
+ ],
+ "sources": [
+  {"title": "The Tzemach Tzedek and the cup brought to him before davening", "start": 1586}
+ ],
+ "chapters": [
+  {"start": 0, "title": "Where we are holding"},
+  {"start": 70, "title": "David and Ira the Yairite"},
+  {"start": 141, "title": "Staying close to your rebbe"},
+  {"start": 251, "title": "Giving all your gifts to one kohen"},
+  {"start": 378, "title": "Died without sons"},
+  {"start": 422, "title": "\"My master Moshe, stop them\""},
+  {"start": 504, "title": "Yisrael kept apart one night"},
+  {"start": 589, "title": "The angel with the drawn sword"},
+  {"start": 667, "title": "\"Now I have come\""},
+  {"start": 771, "title": "Talmud Torah is greater than the tamid"},
+  {"start": 840, "title": "Torah wins the war"},
+  {"start": 875, "title": "Advice to the Rebbe"},
+  {"start": 965, "title": "Sleeping in a couple's room"},
+  {"start": 1078, "title": "A revi'is of wine"},
+  {"start": 1147, "title": "Rav Nachman: \"This isn't nice\""},
+  {"start": 1226, "title": "Praising one teaching over another"},
+  {"start": 1287, "title": "The two birds and the dog"},
+  {"start": 1401, "title": "A brachah for the Rebbe on Yud Shvat"},
+  {"start": 1571, "title": "Taking back his words"},
+  {"start": 1586, "title": "The Tzemach Tzedek's morning cup"},
+  {"start": 1615, "title": "Drunk or just drinking?"},
+  {"start": 1624, "title": "Parting at the river"},
+  {"start": 1664, "title": "\"Tell us something we don't know\""},
+  {"start": 1852, "title": "When is a man drunk?"},
+  {"start": 1921, "title": "The estate of a ger"},
+  {"start": 1960, "title": "Buy a sefer Torah"},
+  {"start": 2074, "title": "Part with a word of halachah"},
+  {"start": 2311, "title": "Remembered through Torah"},
+  {"start": 2406, "title": "L'chaim when parting"}
+ ]
+}

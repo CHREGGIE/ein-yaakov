@@ -1,0 +1,47 @@
+{
+ "masechta": "eruvin",
+ "number": 13,
+ "status": "drafted",
+ "in_feed": false,
+ "given_on": null,
+ "title": "Rebbe Honored the Rich",
+ "daf_start": "76b",
+ "daf_end": "91a",
+ "summary": "A window between two courtyards and Rabbi Yochanan's circle of twenty-four tefachim, worked out with squares, circles and diagonals. Then bread for an eruv, the bread a dog won't eat, and Bonyas ben Bonyas: \"Make room for the owner of a hundred,\" because Rebbe honored the rich, and so did Rabbi Akiva. The rich of Bavel who would not help a man find a living, the three whose lives are not lives, and carrying from roof to roof in Tekoa.",
+ "key_ideas": [
+  "Wealth is a gift from Hashem, and a person who has it has been given it for a reason.",
+  "Rebbe honored the rich to lift wealth up, so that it serves Torah.",
+  "Riches protect a person only through the chesed and truth he does with them.",
+  "A life that depends on another man's table is hardly a life."
+ ],
+ "sources": [
+  {"title": "The Alter Rebbe and Reb Pinchas Reizes", "start": 1997}
+ ],
+ "chapters": [
+  {"start": 0, "title": "Where we are holding"},
+  {"start": 45, "title": "How precisely do we measure?"},
+  {"start": 128, "title": "A window between two courtyards"},
+  {"start": 174, "title": "Rabbi Yochanan's twenty-four tefachim"},
+  {"start": 361, "title": "How did he get to twenty-four?"},
+  {"start": 481, "title": "A square around a circle"},
+  {"start": 802, "title": "The diagonal of a square"},
+  {"start": 1000, "title": "Kesare's way of measuring"},
+  {"start": 1156, "title": "What food makes an eruv"},
+  {"start": 1202, "title": "If a dog won't eat it"},
+  {"start": 1241, "title": "Yechezkel's bread"},
+  {"start": 1381, "title": "Bonyas ben Bonyas"},
+  {"start": 1520, "title": "Rebbe honored the rich"},
+  {"start": 1591, "title": "\"Chesed and truth will guard him\""},
+  {"start": 1638, "title": "Rabbi Akiva and Kalba Savua"},
+  {"start": 1720, "title": "Why Rebbe honored them"},
+  {"start": 1952, "title": "A donation with conditions"},
+  {"start": 1997, "title": "The Alter Rebbe and Reb Pinchas Reizes"},
+  {"start": 2126, "title": "The rich of Bavel"},
+  {"start": 2240, "title": "Give it out as tzedakah"},
+  {"start": 2364, "title": "Waiting on another man's table"},
+  {"start": 2472, "title": "Three whose lives are not lives"},
+  {"start": 2556, "title": "Carrying from roof to roof"},
+  {"start": 2563, "title": "Learning Torah in Tekoa"},
+  {"start": 2681, "title": "The bread and the dog at camp"}
+ ]
+}
