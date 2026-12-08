@@ -1,0 +1,41 @@
+{
+ "masechta": "megillah",
+ "number": 1,
+ "status": "drafted",
+ "in_feed": false,
+ "given_on": null,
+ "title": "Mantzepach: The Letters the Neviim Restored",
+ "daf_start": "2b",
+ "daf_end": "3b",
+ "summary": "The shiur opens Megillah with mem, nun, tzadi, pei and kaf, the five letters with a closing form, which the Neviim restored after they were forgotten, and what they hint to: the five gevuros and the five geulos. Then Yonasan ben Uziel's targum that shook Eretz Yisrael, the men with Daniel who saw nothing yet were afraid because their mazal saw, the angel who came to Yehoshua at Yericho, and why kohanim, levi'im and even Torah learning stop for the reading of the Megillah.",
+ "key_ideas": [
+  "What the Torah gave can be forgotten, and the Neviim and chachamim bring it back.",
+  "A person's soul can sense what his eyes do not see; when fear comes, it is a call to act.",
+  "Fear of failure is what holds a person back, and a Yid can jump past it to a new place.",
+  "Pirsumei nisa is so great that even the avodah and Torah learning pause for the Megillah."
+ ],
+ "sources": [],
+ "chapters": [
+  {"start": 0, "title": "Where we are holding"},
+  {"start": 21, "title": "Mantzepach: the five double letters"},
+  {"start": 181, "title": "The five gevuros"},
+  {"start": 323, "title": "What Moshe asked Hashem"},
+  {"start": 417, "title": "Letters of geulah"},
+  {"start": 492, "title": "Letters out of order"},
+  {"start": 630, "title": "Onkelos and Yonasan ben Uziel"},
+  {"start": 703, "title": "Eretz Yisrael shook"},
+  {"start": 770, "title": "No targum for Kesuvim"},
+  {"start": 906, "title": "Torah in every language"},
+  {"start": 978, "title": "The mourning of Hadadrimon"},
+  {"start": 1052, "title": "\"I, Daniel, alone saw\""},
+  {"start": 1191, "title": "Their mazal saw"},
+  {"start": 1262, "title": "\"Go bother the fat goats\""},
+  {"start": 1296, "title": "Signals we can't see"},
+  {"start": 1477, "title": "Jump out of it"},
+  {"start": 1479, "title": "If you weren't afraid"},
+  {"start": 1600, "title": "Kohanim stop for the Megillah"},
+  {"start": 1677, "title": "The angel at Yericho"},
+  {"start": 1890, "title": "Torah learning stops for the Megillah"},
+  {"start": 1961, "title": "Reading the Megillah at night and by day"}
+ ]
+}

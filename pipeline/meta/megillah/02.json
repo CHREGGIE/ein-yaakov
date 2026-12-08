@@ -1,0 +1,49 @@
+{
+ "masechta": "megillah",
+ "number": 2,
+ "status": "drafted",
+ "in_feed": false,
+ "given_on": null,
+ "title": "I Toiled and I Found",
+ "daf_start": "6a",
+ "daf_end": "6b",
+ "summary": "Rabbi Yochanan explains why Tveria is called Chamas and Rakas: even the empty ones there are as full of mitzvos as a pomegranate. Then Zevulun's complaint about his share of land, the chilazon and the tuna, how much milk and honey flowed in Eretz Yisrael, Caesarea and Yerushalayim that cannot both stand, Yitzchak asking mercy for Esav, and Rabbi Yitzchak's rule: \"I toiled and found,\" believe him; \"I found without toiling,\" do not.",
+ "key_ideas": [
+  "Even the emptiest Yid is full of mitzvos, and the way to bring Moshiach is to see the good in every Yid.",
+  "The words we speak shape the people and the world around us.",
+  "Two opposites cannot both be full: when one rises, the other falls.",
+  "Torah is acquired only through toil, and the effort itself is never wasted."
+ ],
+ "sources": [
+  {"title": "The Satmar chassid sent to the Rebbe for a brachah for children", "start": 342},
+  {"title": "The Tzemach Tzedek answers the government", "start": 2716}
+ ],
+ "chapters": [
+  {"start": 0, "title": "Where we are holding"},
+  {"start": 22, "title": "Why Tveria is called Chamas"},
+  {"start": 121, "title": "How they eulogize in Bavel"},
+  {"start": 201, "title": "At-bash"},
+  {"start": 284, "title": "Rakas: full of mitzvos like a pomegranate"},
+  {"start": 342, "title": "A Satmar chassid in yechidus"},
+  {"start": 541, "title": "\"When will you come?\""},
+  {"start": 759, "title": "The talmidim of the Baal Shem Tov in Tveria"},
+  {"start": 835, "title": "Words spoken to water"},
+  {"start": 959, "title": "Zevulun's complaint"},
+  {"start": 1075, "title": "The chilazon and the tuna"},
+  {"start": 1282, "title": "Flowing with milk and honey"},
+  {"start": 1443, "title": "Ekron"},
+  {"start": 1643, "title": "Caesarea, city of kings"},
+  {"start": 1720, "title": "If they say both are destroyed"},
+  {"start": 1755, "title": "You can't have both"},
+  {"start": 1835, "title": "Helping with dignity"},
+  {"start": 1995, "title": "\"Show favor to the wicked\""},
+  {"start": 2082, "title": "Germamya"},
+  {"start": 2203, "title": "\"I toiled and I found\""},
+  {"start": 2361, "title": "Knowledge without effort"},
+  {"start": 2441, "title": "Three sure things"},
+  {"start": 2560, "title": "A hard Gemara"},
+  {"start": 2716, "title": "The Tzemach Tzedek and the government"},
+  {"start": 2800, "title": "In Torah, not in business"},
+  {"start": 2919, "title": "\"Do not envy the wicked\""}
+ ]
+}
