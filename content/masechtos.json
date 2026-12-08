@@ -34,6 +34,22 @@
     "season": null
   },
   {
+    "slug": "megillah",
+    "name": "Megillah",
+    "he": "מגילה",
+    "seder": "moed",
+    "aliases": [
+      "megilah",
+      "megila",
+      "megillo",
+      "megilla",
+      "megilloh",
+      "purim"
+    ],
+    "order": 2,
+    "season": null
+  },
+  {
     "slug": "chagigah",
     "name": "Chagigah",
     "he": "חגיגה",
@@ -45,7 +61,7 @@
       "chagigo",
       "chagigoh"
     ],
-    "order": 2,
+    "order": 3,
     "season": null
   },
   {
@@ -62,7 +78,7 @@
       "kesubot",
       "ksubos"
     ],
-    "order": 3,
+    "order": 4,
     "season": 1
   }
 ]
