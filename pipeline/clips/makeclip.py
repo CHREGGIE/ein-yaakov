@@ -303,7 +303,8 @@ def build(cfg, c, W, only=None):
     for ci, ch in enumerate(chunks):
         nxt = chunks[ci + 1][0]['s'] if ci + 1 < len(chunks) else dur
         for wi, w in enumerate(ch):
-            t0 = w['s'] if wi else (ch[0]['s'] if ci == 0 else chunks[ci - 1][-1]['e'])
+            # a chunk starts when its first word does; the previous chunk holds until then, so two never overlap
+            t0 = w['s']
             t1 = ch[wi + 1]['s'] if wi + 1 < len(ch) else nxt
             parts = [(r'{\c' + T['cap_hi'] + '}' if k == wi else (r'{\c&HFFFFFF&\alpha&H00&}' if k < wi else r'{\c&HFFFFFF&\alpha&H70&}')) + x['w']
                      for k, x in enumerate(ch)]
