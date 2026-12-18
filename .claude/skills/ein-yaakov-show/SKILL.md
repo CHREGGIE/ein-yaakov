@@ -237,7 +237,7 @@ The `.txt` file the clip tool writes has all of this filled in; check it and adj
 ## 9. Save to Greg's Dropbox archive
 
 Greg keeps every file in `Dropbox\Ein Yaakov Shiur` on his Windows computer (ALIEN):
-- `Podcast audio\` for season masechtos (Kesuvos), `Library audio\<Masechta>\` for library ones: the cleaned MP3.
+- `Podcast audio\<Masechta>\` for season masechtos (`Podcast audio\Kesuvos\`), `Library audio\<Masechta>\` for library ones: the cleaned MP3.
 - `Shorts\<Masechta> <NN>\`: each Short mp4, its thumbnail and the clip's `.txt`. No WhatsApp versions.
 
 A session running on ALIEN saves there directly (setup: `docs/LOCAL_SETUP.md`). A cloud session cannot: the Dropbox
