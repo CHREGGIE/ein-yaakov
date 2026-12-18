@@ -234,6 +234,16 @@ The `.txt` file the clip tool writes has all of this filled in; check it and adj
 - **Space Shorts a day or two apart** instead of posting a shiur's clips all at once.
 - **Send Greg a full Shorts kit** for every Short: the `shortN.mp4`, the thumbnail JPG, and one text file with the title (with its character count), description, hashtags, tags for YouTube Studio, settings (not made for kids, Public, Education, auto-subtitles off), a pinned comment with the shiur link, and the upload steps in the phone app. The Kesuvos 7 kit is the model.
 
+## 9. Save to Greg's Dropbox archive
+
+Greg keeps every file in `Dropbox\Ein Yaakov Shiur` on his Windows computer (ALIEN):
+- `Podcast audio\` for season masechtos (Kesuvos), `Library audio\<Masechta>\` for library ones: the cleaned MP3.
+- `Shorts\<Masechta> <NN>\`: each Short mp4, its thumbnail and the clip's `.txt`. No WhatsApp versions.
+
+A session running on ALIEN saves there directly (setup: `docs/LOCAL_SETUP.md`). A cloud session cannot: the Dropbox
+connector can't upload files from the cloud, the Google Drive connector stops at about 7 MB, and ALIEN doesn't offer
+its folders to cloud sessions over Remote Control. From the cloud, send one zip per shiur instead, laid out the same way.
+
 ## Brand rules
 
 - **Name**: "Ein Yaakov with Rabbi Chaim Fogelman". In Hebrew, **עין יעקב** is always the main title. A masechta only appears as a smaller "מסכת X" line, so nothing reads as a Gemara shiur.
