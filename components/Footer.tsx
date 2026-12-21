@@ -4,12 +4,9 @@ import { SITE } from "@/lib/site";
 import { RavPhoto } from "./RavPhoto";
 import { DedicationLine } from "./DedicationLine";
 
-const APPS = [
-  { key: "spotify", label: "Spotify" },
-  { key: "apple", label: "Apple Podcasts" },
-  { key: "amazon", label: "Amazon Music" },
-  { key: "iheart", label: "iHeartRadio" },
-] as const;
+import { APPS as OTHER_APPS } from "./Listen";
+
+const APPS = [{ key: "spotify", label: "Spotify" } as const, ...OTHER_APPS];
 
 export function Footer() {
   const ms = masechtos();
@@ -30,6 +27,7 @@ export function Footer() {
         <nav className="foot-col" aria-label="Site">
           <b>The shiur</b>
           <Link href="/">All shiurim</Link>
+          <Link href="/listen">Where to listen</Link>
           <Link href="/faq">Questions and answers</Link>
           <Link href="/about">About {SITE.rav}</Link>
           <Link href="/dedication">L&apos;iluy nishmas</Link>

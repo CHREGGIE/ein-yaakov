@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { inOrder, lite, masechtos, newest } from "@/lib/catalog";
+import { inOrder, lite, masechtos, newest, shiur } from "@/lib/catalog";
 import { dafRange, fmtDate, mins } from "@/lib/daf";
 import { SITE } from "@/lib/site";
 import { Cover } from "@/components/Cover";
@@ -44,6 +44,7 @@ export default function Home() {
           <div className="week-sub"><span>A new shiur every week in your podcast app</span>
             <Listen onAccent compact /></div>
         </div>
+        <NewHere first={all[0]} latest={latest} />
         <div className="lib-head">
           <div><span className="eyebrow">The library</span><h2 className="h2">Every shiur, by masechta</h2>
             <p>Start any masechta from the beginning, jump to a daf, or search for a topic.</p></div>
@@ -56,5 +57,24 @@ export default function Home() {
         <Library masechtos={ms} shiurim={all} />
       </section>
     </div>
+  );
+}
+
+/** "New to Ein Yaakov?": three ways in for someone who has never heard the shiur. */
+function NewHere({ first, latest }: { first?: ReturnType<typeof lite>; latest: ReturnType<typeof lite> }) {
+  const f = SITE.featuredStory;
+  const fs = shiur(f.masechta, f.number);
+  const ch = fs?.chapters.find((c) => c.title === f.chapter);
+  const season = inOrder().find((s) => s.in_feed);
+  const start = season ? lite(season) : first;
+  return (
+    <section className="new-here" aria-labelledby="new-h">
+      <h2 id="new-h" className="h2">New to Ein Yaakov?</h2>
+      <div className="new-cards">
+        {start && <Link className="new-card" href={start.href}><small>Start from the beginning</small><b>{start.masechtaName}, shiur 1</b><span>{start.title}</span></Link>}
+        <Link className="new-card" href={latest.href}><small>Join this week&apos;s learning</small><b>{latest.masechtaName} {dafRange(latest)}</b><span>{latest.title}</span></Link>
+        {fs && ch && <Link className="new-card" href={`/${fs.masechta}/${fs.number}#t=${ch.start}`}><small>Hear a story from the Gemara</small><b>{f.blurb}</b><span>Starts {Math.floor(ch.start / 60)}:{String(ch.start % 60).padStart(2, "0")} into {fs.masechta[0].toUpperCase() + fs.masechta.slice(1)} shiur {fs.number}</span></Link>}
+      </div>
+    </section>
   );
 }

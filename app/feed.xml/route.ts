@@ -35,6 +35,8 @@ export function GET() {
       <itunes:episode>${s.number}</itunes:episode>
       <itunes:episodeType>full</itunes:episodeType>
       <itunes:explicit>false</itunes:explicit>
+      ${s.chapters.length ? `<podcast:chapters url="${link}/chapters.json" type="application/json+chapters"/>` : ""}
+      ${s.transcript_public !== false && s.transcript.length ? `<podcast:transcript url="${link}/transcript.vtt" type="text/vtt" language="en"/>` : ""}
     </item>`;
   }).join("");
   const xml = `<?xml version="1.0" encoding="UTF-8"?>
@@ -52,7 +54,10 @@ export function GET() {
     <image><url>${SITE.url}/cover.jpg</url><title>${esc(SITE.name)}</title><link>${SITE.url}</link></image>
     <itunes:category text="Religion &amp; Spirituality"><itunes:category text="Judaism"/></itunes:category>
     <itunes:explicit>false</itunes:explicit>
-    <itunes:type>episodic</itunes:type>${items}
+    <itunes:type>episodic</itunes:type>
+    <podcast:guid>${SITE.podcastGuid}</podcast:guid>
+    ${SITE.ownerEmail ? `<podcast:locked owner="${esc(SITE.ownerEmail)}">yes</podcast:locked>` : ""}
+    <podcast:person role="host" href="${SITE.url}/about" img="${SITE.url}/rabbi.jpg">${esc(SITE.rav)}</podcast:person>${items}
   </channel>
 </rss>`;
   return new Response(xml, { headers: { "Content-Type": "application/rss+xml; charset=utf-8" } });

@@ -11,7 +11,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   return [
     { url: SITE.url, ...lm(newest(shiurim)) },
-    { url: `${SITE.url}/faq` }, { url: `${SITE.url}/about` }, { url: `${SITE.url}/dedication` },
+    { url: `${SITE.url}/listen` }, { url: `${SITE.url}/faq` }, { url: `${SITE.url}/about` }, { url: `${SITE.url}/dedication` },
     ...masechtos().map((m) => ({ url: `${SITE.url}/${m.slug}`, ...lm(newest(shiurim.filter((s) => s.masechta === m.slug))) })),
     ...shiurim.map((s) => ({ url: `${SITE.url}/${s.masechta}/${s.number}`, ...lm(s.given_on) })),
   ];

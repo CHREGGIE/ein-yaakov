@@ -35,7 +35,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <header className="top">
             <div className="top-in">
               <Link className="word" href="/">EIN YAAKOV</Link>
-              <nav><Link href="/">Shiurim</Link><Link href="/faq">FAQ</Link><Link href="/about">About</Link></nav>
+              <nav><Link href="/">Shiurim</Link><Link href="/listen">Listen</Link><Link href="/faq">FAQ</Link><Link href="/about">About</Link></nav>
               <Link className="icon-btn" href="/search" aria-label="Search shiurim"><SearchIcon /></Link>
             </div>
           </header>

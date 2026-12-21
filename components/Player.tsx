@@ -149,9 +149,29 @@ export function ChapterList({ s }: { s: ShiurLite }) {
   return (
     <ol className="chapters">
       {s.chapters.map((c) => (
-        <li key={c.start}><button onClick={() => play(s, c.start)}><span className="ts">{fmtTime(c.start)}</span><span>{c.title}</span></button></li>
+        <li key={c.start} className="ch">
+          <button onClick={() => play(s, c.start)}><span className="ts">{fmtTime(c.start)}</span><span>{c.title}</span></button>
+          <ShareChapter s={s} start={c.start} title={c.title} />
+        </li>
       ))}
     </ol>
+  );
+}
+
+/** WhatsApp and copy-link buttons for one chapter. The link opens the shiur cued at that moment. */
+function ShareChapter({ s, start, title }: { s: ShiurLite; start: number; title: string }) {
+  const [copied, setCopied] = useState(false);
+  const url = () => `${window.location.origin}${s.href}#t=${start}`;
+  const text = () => `${title}\n${s.title} · Ein Yaakov ${s.masechtaName}, with Rabbi Chaim Fogelman\n${url()}`;
+  const copy = async () => {
+    try { await navigator.clipboard.writeText(url()); setCopied(true); setTimeout(() => setCopied(false), 1800); } catch { window.prompt("Copy this link", url()); }
+  };
+  return (
+    <span className="share">
+      <a className="share-btn" href="#" aria-label={`Share "${title}" on WhatsApp`}
+        onClick={(e) => { e.preventDefault(); window.open(`https://wa.me/?text=${encodeURIComponent(text())}`, "_blank", "noopener"); }}>WhatsApp</a>
+      <button className="share-btn" onClick={copy} aria-label={`Copy a link to "${title}"`}>{copied ? "Copied" : "Copy link"}</button>
+    </span>
   );
 }
 

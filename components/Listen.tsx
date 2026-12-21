@@ -1,7 +1,9 @@
 import { SITE } from "@/lib/site";
 
-const APPS = [
+export const APPS = [
   { key: "apple", label: "Apple Podcasts" },
+  { key: "sixfour", label: "24Six" },
+  { key: "youtube", label: "YouTube" },
   { key: "amazon", label: "Amazon Music" },
   { key: "iheart", label: "iHeartRadio" },
 ] as const;

@@ -123,6 +123,8 @@ git add pipeline/meta content/shiurim && git commit -m "Publish Kesuvos 7" && gi
 - The audio URL is `https://audio.einyaakovshiur.com/<masechta>/<Masechta>-NN.mp3`. If a file in R2 is ever replaced, add `"audio_rev": N` to the meta file and rebuild.
 - The feed includes a shiur only when it's published, has `in_feed`, has `given_on`, and its masechta has a `season`.
 - Episode titles in the feed lead with the daf ("Ein Yaakov Kesuvos 61b–62b: A Tear on Erev Yom Kippur"), because that is what people search. Each description ends with the chapter list as `00:00:00 Title` lines, which Spotify, Apple Podcasts and YouTube turn into chapters. So chapter 0 must start at 0, and there must be at least three.
+- After the deploy, run the feed check on the live feed: `python3 pipeline/check_feed.py https://www.einyaakovshiur.com/feed.xml` (from a cloud session, fetch the feed with the Vercel MCP, save it, and pass the file). It confirms every MP3 answers with its declared size and supports byte-range requests, and that no guid repeats. Fix anything it reports before telling Greg it's live.
+- Download stats: the feed routes MP3s through OP3, so per-episode downloads, apps and countries are public at https://op3.dev/show/71d03337-7594-5f4f-842a-03d5ebce0e48.
 - Check that the page is live after about 90 seconds. The container's curl is blocked from the site, so fetch the page with the Vercel MCP `web_fetch_vercel_url` and grep the saved result for the title.
 - Spotify and Apple pick up the feed on their own schedules, usually within a few hours.
 
